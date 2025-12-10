@@ -121,10 +121,14 @@ namespace ClashRoyale.WebAPI
             string responseText;
             try
             {
-                if (context.Request.Url.ToString().EndsWith("api/"))
+                string path = context.Request.Url.AbsolutePath.ToLower();
+
+                if (path.StartsWith("/api/"))
                     responseText = GetjsonAPI();
-                else
+                else if (path == "/stats" || path == "/statistics.html")
                     responseText = GetStatisticHTML();
+                else
+                    responseText = GetLandingPageHTML();
 
                 byte[] responseBuf = Encoding.UTF8.GetBytes(responseText);
                 context.Response.ContentLength64 = responseBuf.Length;
@@ -154,7 +158,7 @@ namespace ClashRoyale.WebAPI
         {
             try
             {
-                return HTML()
+                return ReadHTMLFile("Statistics.html")
                     .Replace("%ONLINEPLAYERS%", Resources.Players.Count.ToString())
                     .Replace("%INMEMORYPLAYERS%", API_Stats.PlayerStat.ToString())
                     .Replace("%INMEMORYALLIANCES%", API_Stats.AllianceStat.ToString());
@@ -162,6 +166,22 @@ namespace ClashRoyale.WebAPI
             catch (Exception ex)
             {
                 Logger.Log($"Error generating statistics HTML: {ex.Message}", null);
+                return "The server encountered an internal error or misconfiguration. (500)";
+            }
+        }
+
+        public static string GetLandingPageHTML()
+        {
+            try
+            {
+                return ReadHTMLFile("index.html")
+                    .Replace("%ONLINEPLAYERS%", Resources.Players.Count.ToString())
+                    .Replace("%INMEMORYPLAYERS%", API_Stats.PlayerStat.ToString())
+                    .Replace("%INMEMORYALLIANCES%", API_Stats.AllianceStat.ToString());
+            }
+            catch (Exception ex)
+            {
+                Logger.Log($"Error generating landing page HTML: {ex.Message}", null);
                 return "The server encountered an internal error or misconfiguration. (500)";
             }
         }
@@ -185,11 +205,11 @@ namespace ClashRoyale.WebAPI
             }
         }
 
-        public static string HTML()
+        public static string ReadHTMLFile(string filename)
         {
             try
             {
-                using (StreamReader sr = new StreamReader("WebAPI/HTML/Statistics.html"))
+                using (StreamReader sr = new StreamReader($"WebAPI/HTML/{filename}"))
                 {
                     return sr.ReadToEnd();
                 }

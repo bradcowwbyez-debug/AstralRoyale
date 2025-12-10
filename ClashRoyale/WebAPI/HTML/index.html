@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AstralRoyale - Clash Royale Private Server</title>
+    <meta name="description" content="A .NET Core Clash Royale Private Server" />
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #764ba2;
+            margin-bottom: 1rem;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .stats-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">AstralRoyale</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#download">Download</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#stats">Statistics</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://discord.gg/mUredE6CTU" target="_blank">Discord</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">AstralRoyale</h1>
+            <p class="lead mb-5">The most advanced .NET Core Clash Royale Private Server (v1.9.0 - v1.9.3)</p>
+            <a href="#download" class="btn btn-light btn-lg px-5 py-3 fw-bold rounded-pill">Play Now</a>
+            <a href="https://discord.gg/mUredE6CTU" target="_blank" class="btn btn-outline-light btn-lg px-5 py-3 fw-bold rounded-pill ms-3">Join Discord</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Game Features</h2>
+                <p class="text-muted">Experience Clash Royale like never before</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 text-center">
+                        <div class="feature-icon"><i class="fas fa-users"></i></div>
+                        <h4>Clans & Social</h4>
+                        <p>Join clans, chat with friends, and participate in friendly battles. Full filtering system for safe environment.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 text-center">
+                        <div class="feature-icon"><i class="fas fa-swords"></i></div>
+                        <h4>Battle System</h4>
+                        <p>Engage in battles with support for both 1v1 and 2v2 modes. (Client patch required)</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 text-center">
+                        <div class="feature-icon"><i class="fas fa-store"></i></div>
+                        <h4>Shop & Upgrades</h4>
+                        <p>Buy cards, upgrade your units, and open gem packs to progress faster.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 text-center">
+                        <div class="feature-icon"><i class="fas fa-terminal"></i></div>
+                        <h4>Commands</h4>
+                        <p>Extensive command system for players and admins. Type /help to get started.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 text-center">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h4>Stable & Secure</h4>
+                        <p>Built on .NET Core for performance and stability. Includes maintenance mode and auto-updates.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 text-center">
+                        <div class="feature-icon"><i class="fas fa-code"></i></div>
+                        <h4>Open Source</h4>
+                        <p>Fork the project on GitHub and contribute to the development of AstralRoyale.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Download</h2>
+                <p class="text-muted">Get everything you need to start playing or hosting</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-md-3 mb-3">
+                    <div class="d-grid">
+                        <a href="https://github.com/Greedycell/AstralRoyale/releases/tag/Clients" class="btn btn-primary btn-lg p-3">
+                            <i class="fab fa-android me-2"></i> Download Client
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="d-grid">
+                        <a href="https://github.com/Greedycell/AstralRoyale/releases/tag/Server" class="btn btn-dark btn-lg p-3">
+                            <i class="fas fa-server me-2"></i> Download Server
+                        </a>
+                    </div>
+                </div>
+                 <div class="col-md-3 mb-3">
+                    <div class="d-grid">
+                        <a href="https://github.com/Greedycell/AstralRoyale/releases/tag/PortForward" class="btn btn-info btn-lg p-3 text-white">
+                            <i class="fas fa-network-wired me-2"></i> Port Forward App
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="stats" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Live Statistics</h2>
+                <p class="text-muted">Real-time server data</p>
+            </div>
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="stats-number">%ONLINEPLAYERS%</div>
+                        <div>Online Players</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="stats-number">%INMEMORYPLAYERS%</div>
+                        <div>Total Players</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="stats-number">%INMEMORYALLIANCES%</div>
+                        <div>Total Alliances</div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <small class="text-muted">Auto-refreshing in <span id="timer">10</span> seconds</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2023 AstralRoyale. All rights reserved.</p>
+            <p class="small text-muted mt-2">
+                Clash Royale is a trademark of Supercell. This content is not affiliated with, endorsed, sponsored, or specifically approved by Supercell and Supercell is not responsible for it.
+            </p>
+            <div class="mt-3">
+                <a href="https://github.com/Greedycell/AstralRoyale" class="text-white me-3"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://discord.gg/mUredE6CTU" class="text-white"><i class="fab fa-discord"></i> Discord</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+		let timer = 10;
+		const timerElement = document.getElementById("timer");
+
+		const countdown = setInterval(() => {
+			timer--;
+            if(timerElement) timerElement.textContent = timer;
+
+			if (timer <= 0) {
+				clearInterval(countdown);
+				location.reload();
+			}
+		}, 1000);
+	</script>
+</body>
+</html>
